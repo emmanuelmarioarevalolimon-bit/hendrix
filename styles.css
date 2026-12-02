@@ -1,0 +1,204 @@
+:root {
+  /* El fondo coincide con el del logo para que se integre sin recuadro */
+  --color-fondo: #2c2220;
+  --color-texto: #f2e7d4;
+  --color-texto-suave: rgba(242, 231, 212, 0.72);
+  --color-texto-tenue: rgba(242, 231, 212, 0.5);
+  --color-primario: #d4a26a; /* latón de los platillos */
+  --color-linea: rgba(242, 231, 212, 0.14);
+
+  --fuente-titulos: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fuente-principal: 'Work Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Estructura: texto a la izquierda, foto a la derecha ---------- */
+
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: clamp(32px, 5vw, 72px) clamp(28px, 5vw, 72px) clamp(28px, 4vw, 48px);
+  max-width: 620px;
+  width: 100%;
+  margin-left: auto;
+}
+
+.foto {
+  position: relative;
+  background-image: url('fondo.png');
+  background-size: cover;
+  background-position: 55% 45%;
+}
+
+/* Funde el borde izquierdo de la foto con el fondo */
+.foto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-fondo) 0%, rgba(44, 34, 32, 0) 22%);
+}
+
+/* ---------- Encabezado ---------- */
+
+.logo {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin-left: -14px; /* compensa el margen interno de la imagen */
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  margin: auto 0;
+  padding-bottom: 4vh; /* centro óptico: un poco arriba del centro real */
+}
+
+.titulo-principal {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 3.9vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-texto);
+  text-wrap: balance;
+}
+
+.separador {
+  width: 56px;
+  height: 3px;
+  margin: 28px 0;
+  border-radius: 2px;
+  background-color: var(--color-primario);
+}
+
+.descripcion {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-texto-suave);
+  text-wrap: pretty;
+}
+
+.estado {
+  margin: 20px 0 0;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--color-primario);
+}
+
+/* ---------- Créditos ---------- */
+
+.creditos {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-linea);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-texto-tenue);
+}
+
+.creditos p {
+  margin: 0;
+}
+
+.materia {
+  color: var(--color-texto-suave);
+  margin-bottom: 10px !important;
+}
+
+.nombres {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-texto-suave);
+}
+
+.nombres li:not(:last-child)::after {
+  content: ',';
+  margin-right: 0.35em;
+}
+
+/* ---------- Animación de entrada ---------- */
+
+.encabezado,
+.hero,
+.creditos {
+  animation: aparecer 0.7s ease-out both;
+}
+
+.hero     { animation-delay: 0.1s; }
+.creditos { animation-delay: 0.2s; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encabezado,
+  .hero,
+  .creditos {
+    animation: none;
+  }
+}
+
+/* ---------- Pantallas pequeñas: la foto pasa arriba ---------- */
+
+@media (max-width: 860px) {
+  .pagina {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .foto {
+    grid-row: 1;
+    height: 34vh;
+    min-height: 220px;
+  }
+
+  .foto::before {
+    background: linear-gradient(0deg, var(--color-fondo) 0%, rgba(44, 34, 32, 0) 55%);
+  }
+
+  .contenido {
+    grid-row: 2;
+    margin: 0;
+    max-width: none;
+    gap: 36px;
+    padding-top: 8px;
+  }
+
+  .hero {
+    padding-bottom: 0;
+  }
+}
